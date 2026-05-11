@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#126bff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="订阅宝">
+    <meta name="description" content="本地记录订阅、续费日期和近期扣费的轻量 PWA。">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+    <title>订阅宝</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="page-header">
+        <div>
+          <h1 id="page-title">概览</h1>
+          <p id="page-subtitle">清楚看到你的订阅支出</p>
+        </div>
+        <button class="floating-add" id="open-editor" aria-label="添加订阅">+</button>
+      </header>
+
+      <main id="screen" class="screen" aria-live="polite"></main>
+
+      <nav class="tab-bar" aria-label="主导航">
+        <button class="tab active" data-tab="overview">
+          <span class="tab-icon">◔</span>
+          <span>概览</span>
+        </button>
+        <button class="tab" data-tab="subscriptions">
+          <span class="tab-icon">☷</span>
+          <span>订阅</span>
+        </button>
+        <button class="tab" data-tab="calendar">
+          <span class="tab-icon">▦</span>
+          <span>日历</span>
+        </button>
+        <button class="tab" data-tab="analysis">
+          <span class="tab-icon">▥</span>
+          <span>分析</span>
+        </button>
+        <button class="tab" data-tab="settings">
+          <span class="tab-icon">⚙</span>
+          <span>设置</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="editor-dialog" class="editor-dialog">
+      <form id="editor-form" method="dialog" class="editor-form">
+        <div class="editor-header">
+          <button type="button" class="icon-button" id="close-editor" aria-label="关闭">‹</button>
+          <div>
+            <h2 id="editor-title">添加订阅</h2>
+            <p>只需填写名称和金额</p>
+          </div>
+          <button type="submit" class="text-save">保存</button>
+        </div>
+
+        <input type="hidden" id="subscription-id">
+
+        <section class="form-section">
+          <h3>必填信息</h3>
+          <label class="form-row">
+            <span>名称</span>
+            <input id="name" name="name" autocomplete="off" placeholder="请输入订阅名称" required>
+          </label>
+          <label class="form-row">
+            <span>金额</span>
+            <input id="price" name="price" inputmode="decimal" placeholder="请输入金额" required>
+          </label>
+        </section>
+
+        <section class="form-section">
+          <h3>扣费信息</h3>
+          <label class="form-row">
+            <span>付款周期</span>
+            <select id="billing-cycle">
+              <option>月付</option>
+              <option>季付</option>
+              <option>半年付</option>
+              <option>年付</option>
+            </select>
+          </label>
+          <label class="form-row">
+            <span>下次扣费日</span>
+            <input id="next-billing-date" type="date">
+          </label>
+        </section>
+
+        <section class="form-section">
+          <h3>可选设置</h3>
+          <label class="form-row">
+            <span>分类</span>
+            <select id="category">
+              <option>视频娱乐</option>
+              <option>AI工具</option>
+              <option>音乐</option>
+              <option>云存储</option>
+              <option>学习</option>
+              <option>购物</option>
+              <option>效率工具</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <label class="form-row">
+            <span>支付方式</span>
+            <select id="payment-method">
+              <option>支付宝</option>
+              <option>微信</option>
+              <option>银行卡</option>
+              <option>Apple Pay</option>
+              <option>自定义</option>
+            </select>
+          </label>
+          <label class="form-row hidden" id="custom-payment-row">
+            <span>自定义</span>
+            <input id="custom-payment-method" placeholder="例如 招行信用卡">
+          </label>
+          <label class="form-row switch-row">
+            <span>自动续费</span>
+            <input id="auto-renew" type="checkbox" checked>
+          </label>
+          <label class="form-row">
+            <span>状态</span>
+            <select id="status">
+              <option value="active">使用中</option>
+              <option value="paused">已暂停</option>
+              <option value="cancelled">已取消</option>
+            </select>
+          </label>
+          <label class="form-row switch-row">
+            <span>开启提醒</span>
+            <input id="reminder-enabled" type="checkbox">
+          </label>
+          <label class="form-row hidden" id="reminder-days-row">
+            <span>提前提醒</span>
+            <select id="reminder-days">
+              <option value="1">1天</option>
+              <option value="3">3天</option>
+              <option value="7">7天</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="note-section">
+          <h3>备注</h3>
+          <textarea id="note" maxlength="200" placeholder="添加备注（可选）"></textarea>
+        </section>
+
+        <button class="primary-save" type="submit">保存订阅</button>
+        <button class="danger-button hidden" type="button" id="delete-subscription">删除订阅</button>
+      </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
